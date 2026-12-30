@@ -1,18 +1,30 @@
-
 # Download_Folder_Organizer
 
-## Description
+Cross-platform Python script to declutter a Downloads folder by sorting files into category subdirectories (`Images`, `Videos`, `Files`, `Archives`, `Audio`, `Software`, `PDF`, `Miscellaneous`).
 
-- Simple Python code to declutter the download Folder and organize the files into different folder based on thier extensions.
-- Equipped with Watchdog Observer to trigger the code whenever a new file is downloaded or moved to the DIRECTORY.
-- Change the DownloadPath to your default download Directory 
-```shell
-  DownloadPath=" Change this "
- ```
+## Features
 
-- Create a .bat file and add it to Startup,so that it File_Organizer works on every bootup and organizes folder in the background.
+- Works on macOS, Linux, and Windows (`pathlib.Path`, defaults to `~/Downloads`).
+- Case-insensitive extension matching; unknown or extensionless files go to `Miscellaneous`.
+- Skips hidden files and in-progress browser downloads (`.crdownload`, `.part`, `.tmp`, `.download`).
+- Deduplicates identical files and auto-renames name collisions (`file (1).ext`).
+- Supports one-shot (`--once`), dry-run (`--dry-run`), and continuous `watchdog` mode.
+
+## Setup
+
 ```shell
-    python " Path to File Organize code " &amp
+pip install -r requirements.txt
 ```
 
+> Note: `--once` mode uses only the Python standard library and works without `watchdog`.
 
+## Usage
+
+```shell
+# Organize ~/Downloads once (preview first with --dry-run)
+python download_folder_organize.py --once --dry-run
+python download_folder_organize.py --once
+
+# Watch a custom folder continuously
+python download_folder_organize.py --path /path/to/Downloads
+```
